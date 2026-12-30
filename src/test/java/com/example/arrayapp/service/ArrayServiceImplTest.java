@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ArrayServiceImplTest {
 
+    private static final String ARRAY_ID = "test-array";
     private static final int[] ARRAY_WITH_NEGATIVE_VALUES = {9, -3, 4, 0};
     private static final int[] ARRAY_FOR_SUM = {1, 2, 3, -2};
     private static final int[] ARRAY_FOR_AVERAGE = {1, 2, 6};
@@ -34,7 +35,7 @@ class ArrayServiceImplTest {
     @Test
     void findMinReturnsMinimumValue() {
         // Given
-        IntArray array = new IntArray(ARRAY_WITH_NEGATIVE_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_WITH_NEGATIVE_VALUES);
 
         // When
         OptionalInt actual = service.findMin(array);
@@ -46,7 +47,7 @@ class ArrayServiceImplTest {
     @Test
     void findMinReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(EMPTY_ARRAY);
+        IntArray array = new IntArray(ARRAY_ID, EMPTY_ARRAY);
 
         // When
         OptionalInt actual = service.findMin(array);
@@ -58,7 +59,7 @@ class ArrayServiceImplTest {
     @Test
     void findMaxReturnsMaximumValue() {
         // Given
-        IntArray array = new IntArray(ARRAY_WITH_NEGATIVE_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_WITH_NEGATIVE_VALUES);
 
         // When
         OptionalInt actual = service.findMax(array);
@@ -70,7 +71,7 @@ class ArrayServiceImplTest {
     @Test
     void findMaxReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(EMPTY_ARRAY);
+        IntArray array = new IntArray(ARRAY_ID, EMPTY_ARRAY);
 
         // When
         OptionalInt actual = service.findMax(array);
@@ -82,7 +83,7 @@ class ArrayServiceImplTest {
     @Test
     void sumReturnsTotalOfAllElements() {
         // Given
-        IntArray array = new IntArray(ARRAY_FOR_SUM);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_FOR_SUM);
 
         // When
         OptionalInt actual = service.sum(array);
@@ -94,7 +95,7 @@ class ArrayServiceImplTest {
     @Test
     void sumReturnsZeroForEmptyArray() {
         // Given
-        IntArray array = new IntArray(EMPTY_ARRAY);
+        IntArray array = new IntArray(ARRAY_ID, EMPTY_ARRAY);
 
         // When
         OptionalInt actual = service.sum(array);
@@ -106,7 +107,7 @@ class ArrayServiceImplTest {
     @Test
     void averageReturnsArithmeticMean() {
         // Given
-        IntArray array = new IntArray(ARRAY_FOR_AVERAGE);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_FOR_AVERAGE);
 
         // When
         OptionalDouble actual = service.average(array);
@@ -118,7 +119,7 @@ class ArrayServiceImplTest {
     @Test
     void averageReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(EMPTY_ARRAY);
+        IntArray array = new IntArray(ARRAY_ID, EMPTY_ARRAY);
 
         // When
         OptionalDouble actual = service.average(array);

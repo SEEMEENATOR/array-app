@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 class SortServiceTest {
 
+    private static final String ARRAY_ID = "test-array";
     private static final int[] UNSORTED_VALUES = {5, -2, 4, 4, 0, -8};
     private static final int[] SORTED_VALUES = {-8, -2, 0, 4, 4, 5};
     private static final int[] EMPTY_VALUES = {};
@@ -44,7 +45,7 @@ class SortServiceTest {
         List<Executable> assertions = new ArrayList<>();
 
         for (SortService sorter : sorters) {
-            IntArray array = new IntArray(UNSORTED_VALUES);
+            IntArray array = new IntArray(ARRAY_ID, UNSORTED_VALUES);
             int[] actualSorted = sorter.sort(array);
             int[] actualOriginal = array.toArray();
 
@@ -63,8 +64,10 @@ class SortServiceTest {
         List<Executable> assertions = new ArrayList<>();
 
         for (SortService sorter : sorters) {
-            int[] actualEmpty = sorter.sort(new IntArray(EMPTY_VALUES));
-            int[] actualSingleElement = sorter.sort(new IntArray(SINGLE_VALUE));
+            int[] actualEmpty = sorter.sort(new IntArray(ARRAY_ID, EMPTY_VALUES));
+            int[] actualSingleElement = sorter.sort(
+                    new IntArray(ARRAY_ID, SINGLE_VALUE)
+            );
 
             assertions.add(() -> assertAll(
                     sorter.getClass().getSimpleName(),

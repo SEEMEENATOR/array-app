@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class IntArrayFactoryImplTest {
 
@@ -53,6 +55,16 @@ class IntArrayFactoryImplTest {
 
         // Then
         assertArrayEquals(EXPECTED_ARRAYS, actual);
+    }
+
+    @Test
+    void shouldCreateArraysWithUniqueIds() {
+        List<IntArray> arrays = factory.createArrays(VALID_LINES);
+
+        assertEquals(3, arrays.size());
+        assertNotEquals(arrays.get(0).getId(), arrays.get(1).getId());
+        assertNotEquals(arrays.get(1).getId(), arrays.get(2).getId());
+        assertNotEquals(arrays.get(0).getId(), arrays.get(2).getId());
     }
 
     @Test

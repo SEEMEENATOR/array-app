@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class IntArrayTest {
 
+    private static final String ARRAY_ID = "test-array";
     private static final int[] ARRAY_VALUES = {10, 20, 30};
     private static final int INVALID_NEGATIVE_INDEX = -1;
     private static final int INVALID_UPPER_INDEX = 3;
@@ -18,9 +19,16 @@ class IntArrayTest {
             "Array index is out of bounds: 3";
 
     @Test
+    void shouldStoreArrayId() {
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_VALUES);
+
+        assertEquals(ARRAY_ID, array.getId());
+    }
+
+    @Test
     void shouldThrowExceptionForNegativeIndex() {
         // Given
-        IntArray array = new IntArray(ARRAY_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_VALUES);
 
         // When
         ArrayException exception = assertThrows(
@@ -36,7 +44,7 @@ class IntArrayTest {
     @Test
     void shouldThrowExceptionForIndexOutOfBounds() {
         // Given
-        IntArray array = new IntArray(ARRAY_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_VALUES);
 
         // When
         ArrayException exception = assertThrows(
@@ -52,7 +60,7 @@ class IntArrayTest {
     @Test
     void shouldThrowExceptionWhenSettingInvalidIndex() {
         // Given
-        IntArray array = new IntArray(ARRAY_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_VALUES);
 
         // When
         ArrayException exception = assertThrows(
@@ -68,7 +76,7 @@ class IntArrayTest {
     @Test
     void shouldThrowExceptionWhenSettingIndexOutOfBounds() {
         // Given
-        IntArray array = new IntArray(ARRAY_VALUES);
+        IntArray array = new IntArray(ARRAY_ID, ARRAY_VALUES);
 
         // When
         ArrayException exception = assertThrows(

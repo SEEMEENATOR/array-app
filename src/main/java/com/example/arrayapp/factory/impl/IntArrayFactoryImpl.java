@@ -1,7 +1,8 @@
-package com.example.arrayapp.factory;
+package com.example.arrayapp.factory.impl;
 
 import com.example.arrayapp.entity.IntArray;
 import com.example.arrayapp.exception.ArrayException;
+import com.example.arrayapp.factory.IntArrayFactory;
 import com.example.arrayapp.parser.ArrayParser;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

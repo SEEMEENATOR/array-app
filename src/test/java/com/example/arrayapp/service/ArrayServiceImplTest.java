@@ -1,229 +1,129 @@
 package com.example.arrayapp.service;
 
 import com.example.arrayapp.entity.IntArray;
+import com.example.arrayapp.service.impl.ArrayServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ArrayServiceImplTest {
+
+    private static final int[] ARRAY_WITH_NEGATIVE_VALUES = {9, -3, 4, 0};
+    private static final int[] ARRAY_FOR_SUM = {1, 2, 3, -2};
+    private static final int[] ARRAY_FOR_AVERAGE = {1, 2, 6};
+    private static final int[] EMPTY_ARRAY = {};
+    private static final OptionalInt MINIMUM = OptionalInt.of(-3);
+    private static final OptionalInt MAXIMUM = OptionalInt.of(9);
+    private static final OptionalInt SUM = OptionalInt.of(4);
+    private static final OptionalInt ZERO = OptionalInt.of(0);
+    private static final OptionalDouble AVERAGE = OptionalDouble.of(3.0);
+    private static final OptionalInt EMPTY_INT_RESULT = OptionalInt.empty();
+    private static final OptionalDouble EMPTY_DOUBLE_RESULT = OptionalDouble.empty();
 
     private ArrayService service;
 
     @BeforeEach
     void setUp() {
-        service = new ArrayServiceImpl(
-                new BubbleSortService(),
-                new SelectionSortService(),
-                new QuickSortService()
-        );
+        service = new ArrayServiceImpl();
     }
 
     @Test
     void findMinReturnsMinimumValue() {
         // Given
-        IntArray array = new IntArray(new int[]{9, -3, 4, 0});
+        IntArray array = new IntArray(ARRAY_WITH_NEGATIVE_VALUES);
 
         // When
-        Optional<Integer> result = service.findMin(array);
+        OptionalInt actual = service.findMin(array);
 
         // Then
-        assertEquals(-3, result.orElseThrow());
+        assertEquals(MINIMUM, actual);
     }
 
     @Test
     void findMinReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(new int[]{});
+        IntArray array = new IntArray(EMPTY_ARRAY);
 
         // When
-        Optional<Integer> result = service.findMin(array);
+        OptionalInt actual = service.findMin(array);
 
         // Then
-        assertTrue(result.isEmpty());
+        assertEquals(EMPTY_INT_RESULT, actual);
     }
 
     @Test
     void findMaxReturnsMaximumValue() {
         // Given
-        IntArray array = new IntArray(new int[]{9, -3, 4, 0});
+        IntArray array = new IntArray(ARRAY_WITH_NEGATIVE_VALUES);
 
         // When
-        Optional<Integer> result = service.findMax(array);
+        OptionalInt actual = service.findMax(array);
 
         // Then
-        assertEquals(9, result.orElseThrow());
+        assertEquals(MAXIMUM, actual);
     }
 
     @Test
     void findMaxReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(new int[]{});
+        IntArray array = new IntArray(EMPTY_ARRAY);
 
         // When
-        Optional<Integer> result = service.findMax(array);
+        OptionalInt actual = service.findMax(array);
 
         // Then
-        assertTrue(result.isEmpty());
+        assertEquals(EMPTY_INT_RESULT, actual);
     }
 
     @Test
     void sumReturnsTotalOfAllElements() {
         // Given
-        IntArray array = new IntArray(new int[]{1, 2, 3, -2});
+        IntArray array = new IntArray(ARRAY_FOR_SUM);
 
         // When
-        Optional<Integer> result = service.sum(array);
+        OptionalInt actual = service.sum(array);
 
         // Then
-        assertEquals(4, result.orElseThrow());
+        assertEquals(SUM, actual);
     }
 
     @Test
     void sumReturnsZeroForEmptyArray() {
         // Given
-        IntArray array = new IntArray(new int[]{});
+        IntArray array = new IntArray(EMPTY_ARRAY);
 
         // When
-        Optional<Integer> result = service.sum(array);
+        OptionalInt actual = service.sum(array);
 
         // Then
-        assertEquals(0, result.orElseThrow());
+        assertEquals(ZERO, actual);
     }
 
     @Test
     void averageReturnsArithmeticMean() {
         // Given
-        IntArray array = new IntArray(new int[]{1, 2, 6});
+        IntArray array = new IntArray(ARRAY_FOR_AVERAGE);
 
         // When
-        Optional<Double> result = service.average(array);
+        OptionalDouble actual = service.average(array);
 
         // Then
-        assertEquals(3.0, result.orElseThrow());
+        assertEquals(AVERAGE, actual);
     }
 
     @Test
     void averageReturnsEmptyOptionalForEmptyArray() {
         // Given
-        IntArray array = new IntArray(new int[]{});
+        IntArray array = new IntArray(EMPTY_ARRAY);
 
         // When
-        Optional<Double> result = service.average(array);
+        OptionalDouble actual = service.average(array);
 
         // Then
-        assertTrue(result.isEmpty());
-    }
-
-    @Test
-    void sortBubbleSortsArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4, 2, 8});
-
-        // When
-        int[] result = service.sortBubble(array);
-
-        // Then
-        assertArrayEquals(new int[]{1, 2, 4, 5, 8}, result);
-    }
-
-    @Test
-    void sortSelectionSortsArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4, 2, 8});
-
-        // When
-        int[] result = service.sortSelection(array);
-
-        // Then
-        assertArrayEquals(new int[]{1, 2, 4, 5, 8}, result);
-    }
-
-    @Test
-    void sortQuickSortsArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4, 2, 8});
-
-        // When
-        int[] result = service.sortQuick(array);
-
-        // Then
-        assertArrayEquals(new int[]{1, 2, 4, 5, 8}, result);
-    }
-
-    @Test
-    void bubbleSortDoesNotModifyOriginalArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4});
-
-        // When
-        service.sortBubble(array);
-
-        // Then
-        assertArrayEquals(new int[]{5, 1, 4}, array.toArray());
-    }
-
-    @Test
-    void selectionSortDoesNotModifyOriginalArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4});
-
-        // When
-        service.sortSelection(array);
-
-        // Then
-        assertArrayEquals(new int[]{5, 1, 4}, array.toArray());
-    }
-
-    @Test
-    void quickSortDoesNotModifyOriginalArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{5, 1, 4});
-
-        // When
-        service.sortQuick(array);
-
-        // Then
-        assertArrayEquals(new int[]{5, 1, 4}, array.toArray());
-    }
-
-    @Test
-    void bubbleSortHandlesEmptyArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{});
-
-        // When
-        int[] result = service.sortBubble(array);
-
-        // Then
-        assertArrayEquals(new int[]{}, result);
-    }
-
-    @Test
-    void selectionSortHandlesEmptyArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{});
-
-        // When
-        int[] result = service.sortSelection(array);
-
-        // Then
-        assertArrayEquals(new int[]{}, result);
-    }
-
-    @Test
-    void quickSortHandlesEmptyArray() {
-        // Given
-        IntArray array = new IntArray(new int[]{});
-
-        // When
-        int[] result = service.sortQuick(array);
-
-        // Then
-        assertArrayEquals(new int[]{}, result);
+        assertEquals(EMPTY_DOUBLE_RESULT, actual);
     }
 }

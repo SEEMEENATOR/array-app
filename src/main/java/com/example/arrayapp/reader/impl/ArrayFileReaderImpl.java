@@ -1,6 +1,7 @@
-package com.example.arrayapp.reader;
+package com.example.arrayapp.reader.impl;
 
 import com.example.arrayapp.exception.ArrayException;
+import com.example.arrayapp.reader.ArrayFileReader;
 
 import java.io.IOException;
 import java.nio.file.Files;

@@ -1,13 +1,10 @@
-
-package com.example.arrayapp.parser;
+package com.example.arrayapp.parser.impl;
 
 import com.example.arrayapp.exception.ArrayException;
+import com.example.arrayapp.parser.ArrayParser;
 import com.example.arrayapp.validation.ArrayValidator;
 
 public class ArrayParserImpl implements ArrayParser {
-
-    private static final String SEPARATOR_REGEX = "[,;\\s]+";
-    private static final String DASH_REGEX = "\\s*[–]\\s*|\\s+-\\s+";
 
     private final ArrayValidator validator;
 
@@ -20,9 +17,9 @@ public class ArrayParserImpl implements ArrayParser {
         validator.validate(line);
 
         String normalizedLine = line.strip()
-                .replaceAll(DASH_REGEX, " ");
+                .replaceAll(ArrayValidator.DASH_REGEX, " ");
 
-        String[] values = normalizedLine.split(SEPARATOR_REGEX);
+        String[] values = normalizedLine.split(ArrayValidator.SEPARATOR_REGEX);
 
         int[] result = new int[values.length];
 

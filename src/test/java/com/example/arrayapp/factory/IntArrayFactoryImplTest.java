@@ -1,7 +1,9 @@
 package com.example.arrayapp.factory;
+
 import com.example.arrayapp.entity.IntArray;
+import com.example.arrayapp.factory.impl.IntArrayFactoryImpl;
 import com.example.arrayapp.parser.ArrayParser;
-import com.example.arrayapp.parser.ArrayParserImpl;
+import com.example.arrayapp.parser.impl.ArrayParserImpl;
 import com.example.arrayapp.validation.ArrayValidator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,9 +11,28 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class IntArrayFactoryImplTest {
+
+    private static final List<String> VALID_LINES = List.of(
+            "10, 20, 30",
+            "4 5 6",
+            "7, 8, 9"
+    );
+    private static final List<String> LINES_WITH_INVALID_ENTRY = List.of(
+            "10, 20, 30",
+            "4, abc, 6",
+            "7, 8, 9"
+    );
+    private static final int[][] EXPECTED_ARRAYS = {
+            {10, 20, 30},
+            {4, 5, 6},
+            {7, 8, 9}
+    };
+    private static final int[][] EXPECTED_ARRAYS_WITH_INVALID_ENTRY = {
+            {10, 20, 30},
+            {7, 8, 9}
+    };
 
     private IntArrayFactory factory;
 
@@ -24,36 +45,26 @@ class IntArrayFactoryImplTest {
     @Test
     void shouldCreateArraysFromValidInput() {
         // Given
-        List<String> lines = List.of(
-                "10, 20, 30",
-                "4 5 6",
-                "7, 8, 9"
-        );
-
         // When
-        List<IntArray> result = factory.createArrays(lines);
+        List<IntArray> arrays = factory.createArrays(VALID_LINES);
+        int[][] actual = arrays.stream()
+                .map(IntArray::toArray)
+                .toArray(int[][]::new);
 
         // Then
-        assertEquals(3, result.size());
-        assertArrayEquals(new int[]{10, 20, 30}, result.get(0).toArray());
-        assertArrayEquals(new int[]{4, 5, 6}, result.get(1).toArray());
-        assertArrayEquals(new int[]{7, 8, 9}, result.get(2).toArray());
+        assertArrayEquals(EXPECTED_ARRAYS, actual);
     }
+
     @Test
     void shouldSkipInvalidLinesAndCreateValidArrays() {
         // Given
-        List<String> lines = List.of(
-                "10, 20, 30",
-                "4, abc, 6",
-                "7, 8, 9"
-        );
-
         // When
-        List<IntArray> arrays = factory.createArrays(lines);
+        List<IntArray> arrays = factory.createArrays(LINES_WITH_INVALID_ENTRY);
+        int[][] actual = arrays.stream()
+                .map(IntArray::toArray)
+                .toArray(int[][]::new);
 
         // Then
-        assertEquals(2, arrays.size());
-        assertArrayEquals(new int[]{10, 20, 30}, arrays.get(0).toArray());
-        assertArrayEquals(new int[]{7, 8, 9}, arrays.get(1).toArray());
+        assertArrayEquals(EXPECTED_ARRAYS_WITH_INVALID_ENTRY, actual);
     }
 }
